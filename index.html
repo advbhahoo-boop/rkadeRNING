@@ -9,27 +9,57 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#0ea5e9',
+                            light: '#2563eb'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         :root {
             --primary: #0ea5e9;
             --primary-dark: #0284c7;
             --bg-deep: #020617;
-            --card-bg: #0f172a;
+            --card-bg: rgba(15, 23, 42, 0.6);
             --border: #1e293b;
+            --text-main: #f1f5f9;
         }
+
+        .light {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-deep: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+        }
+
         body { 
             font-family: 'Plus Jakarta Sans', sans-serif; 
             background-color: var(--bg-deep); 
             min-height: 100vh;
-            color: #f1f5f9;
+            color: var(--text-main);
+            transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
         .glass-card { 
-            background: rgba(15, 23, 42, 0.6); 
+            background: var(--card-bg); 
             backdrop-filter: blur(12px);
             border: 1px solid var(--border); 
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
             border-radius: 1.5rem;
+            transition: all 0.4s ease;
         }
+
         .btn-futuristic {
             background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
             color: white;
@@ -37,35 +67,37 @@
             position: relative;
             overflow: hidden;
         }
+
         .btn-futuristic:hover {
             transform: translateY(-2px);
-            box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
         }
+
         .text-gradient {
             background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
         .modal-overlay {
-            background: rgba(2, 6, 23, 0.8);
+            background: rgba(2, 6, 23, 0.4);
             backdrop-filter: blur(8px);
         }
-        .ad-banner {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid var(--border);
-        }
+
         /* Pulse for active elements */
         .pulse-cyan {
             box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4);
             animation: pulse 2s infinite;
         }
+
         @keyframes pulse {
             0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
             70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
             100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
         }
+
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
     </style>
 <script type="importmap">
